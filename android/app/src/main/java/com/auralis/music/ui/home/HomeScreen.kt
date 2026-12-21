@@ -315,7 +315,7 @@ fun HomeScreen(
                                 text = str(R.string.speed_dial),
                                 style = MaterialTheme.typography.titleLarge,
                                 fontWeight = FontWeight.Bold,
-                                color = themePrimary,
+                                color = themeOnBackground,
                                 fontSize = 20.sp,
                                 modifier = Modifier.padding(horizontal = 18.dp, vertical = 6.dp)
                             )
@@ -487,7 +487,18 @@ fun HomeScreen(
                 // 4. QUICK PICKS (Directly below Speed Dial - 4 Rows per column with "Play all")
                 // ================================================================
                 if (uiState.quickPicks.isNotEmpty()) {
-                    item(key = "home_quick_picks", contentType = "quick_picks") { Column {
+                    item(key = "home_quick_picks", contentType = "quick_picks") {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 12.dp)
+                                .pageCardSurface(
+                                    shape = RoundedCornerShape(24.dp),
+                                    color = MaterialTheme.colorScheme.surface.copy(alpha = 0.48f),
+                                    border = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.20f)
+                                )
+                                .padding(vertical = 10.dp)
+                        ) {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -499,7 +510,7 @@ fun HomeScreen(
                                 text = str(R.string.quick_picks),
                                 style = MaterialTheme.typography.titleLarge,
                                 fontWeight = FontWeight.Bold,
-                                color = themePrimary,
+                                color = themeOnBackground,
                                 fontSize = 20.sp
                             )
 
@@ -640,7 +651,7 @@ fun HomeScreen(
                             text = str(R.string.keep_listening),
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
-                            color = themePrimary,
+                            color = themeOnBackground,
                             fontSize = 20.sp,
                             modifier = Modifier.padding(horizontal = 18.dp, vertical = 6.dp)
                         )
@@ -823,7 +834,7 @@ fun HomeScreen(
                                     text = section.title,
                                     style = MaterialTheme.typography.titleLarge,
                                     fontWeight = FontWeight.Bold,
-                                    color = themePrimary,
+                                    color = themeOnBackground,
                                     fontSize = 20.sp,
                                     modifier = Modifier.padding(horizontal = 18.dp, vertical = 4.dp)
                                 )
