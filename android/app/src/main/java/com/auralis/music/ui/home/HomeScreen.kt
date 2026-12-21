@@ -5,6 +5,7 @@ import com.auralis.music.ui.glass.ScrollHeaderBlur
 import com.auralis.music.ui.glass.FrostHeaderBackdrop
 import com.auralis.music.ui.glass.isLiquidGlassSupported
 import com.auralis.music.ui.glass.pageBackgroundGlass
+import com.auralis.music.ui.glass.pageCardSurface
 import com.auralis.music.ui.glass.rememberScrollHeaderBlur
 import com.auralis.music.ui.glass.scrollHeaderSource
 import com.auralis.music.ui.glass.headerBlurProgress
@@ -298,7 +299,18 @@ fun HomeScreen(
                     // 3. SPEED DIAL (3x3 Grid Carousel with 3 Pagination Dots)
                     // ================================================================
                     if (uiState.speedDialPages.isNotEmpty()) {
-                        item(key = "home_speed_dial", contentType = "speed_dial") { Column {
+                        item(key = "home_speed_dial", contentType = "speed_dial") {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 12.dp)
+                                    .pageCardSurface(
+                                        shape = RoundedCornerShape(24.dp),
+                                        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.56f),
+                                        border = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.24f)
+                                    )
+                                    .padding(vertical = 12.dp)
+                            ) {
                             Text(
                                 text = str(R.string.speed_dial),
                                 style = MaterialTheme.typography.titleLarge,
