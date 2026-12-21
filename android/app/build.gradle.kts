@@ -58,6 +58,11 @@ android {
         vectorDrawables {
             useSupportLibrary = true
         }
+        externalNativeBuild {
+            cmake {
+                arguments += "-DDISCORD_SOCIAL_SDK=${if (discordSocialSdkAvailable) "ON" else "OFF"}"
+            }
+        }
 
         val webClientId = getEnv("GOOGLE_WEB_CLIENT_ID", "30030184374-pe7h8deq7qp2josb62junld16udgnnin.apps.googleusercontent.com")
         val youtubeApiKey = getEnv("YOUTUBE_API_KEY", "")
@@ -168,7 +173,6 @@ android {
         cmake {
             path = file("src/main/cpp/CMakeLists.txt")
             version = "3.22.1"
-            arguments += "-DDISCORD_SOCIAL_SDK=${if (discordSocialSdkAvailable) "ON" else "OFF"}"
         }
     }
 
