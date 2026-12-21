@@ -31,6 +31,17 @@ fun getEnv(key: String, default: String = ""): String {
     return System.getenv(key) ?: envProperties.getProperty(key)?.trim() ?: default
 }
 
+// Discord's proprietary SDK stays optional until its original files are provisioned locally.
+val discordSdkFiles = listOf(
+    file("libs/discord_partner_sdk.jar"),
+    file("libs/libwebrtc.jar"),
+    file("src/main/cpp/discord/discordpp.h"),
+    *listOf("arm64-v8a", "armeabi-v7a", "x86", "x86_64").map {
+        file("src/main/jniLibs/$it/libdiscord_partner_sdk.so")
+    }.toTypedArray()
+)
+val discordSocialSdkAvailable = discordSdkFiles.all { it.isFile }
+
 android {
     namespace = "com.auralis.music"
     compileSdk = 35
@@ -157,6 +168,7 @@ android {
         cmake {
             path = file("src/main/cpp/CMakeLists.txt")
             version = "3.22.1"
+            arguments += "-DDISCORD_SOCIAL_SDK=${if (discordSocialSdkAvailable) "ON" else "OFF"}"
         }
     }
 
@@ -212,9 +224,10 @@ dependencies {
     implementation("androidx.media:media:1.7.0")
     implementation("androidx.browser:browser:1.8.0")
 
-    // Discord's official Android Social SDK. Its Prefab package supplies the native
-    // rich-presence client used by DiscordSocialClient.
-    implementation(files("libs/discord_partner_sdk.jar", "libs/libwebrtc.jar"))
+    // The proprietary Discord SDK is included only when its complete local distribution exists.
+    if (discordSocialSdkAvailable) {
+        implementation(files("libs/discord_partner_sdk.jar", "libs/libwebrtc.jar"))
+    }
 
     // Room Database
     implementation(libs.androidx.room.runtime)
